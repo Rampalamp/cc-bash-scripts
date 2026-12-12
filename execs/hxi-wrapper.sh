@@ -46,8 +46,10 @@ export WINEDLLOVERRIDES="d3d8=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
 LAUNCH_PID=$!
 
 # Wait until the HorizonXI launcher window is visible.
-if ! xdotool search --sync --onlyvisible --name 'HorizonXI' >/dev/null 2>&1; then
-    logtf "HorizonXI launcher window not detected."
+if window_id=$(timeout 60 xdotool search --sync --onlyvisible --limit 1 --name 'HorizonXI' 2>/dev/null); then
+    logtf "HorizonXI launcher window detected: $window_id"
+else
+    logtf "HorizonXI launcher window not detected within 60 seconds."
     wait "$LAUNCH_PID"
     exit $?
 fi
