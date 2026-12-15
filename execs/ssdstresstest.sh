@@ -8,8 +8,8 @@ set -u
 # Configuration
 # ==========================================
 
-TEST_SIZE="150G"
-TOTAL_IO="500G"
+TEST_SIZE="50G"
+TOTAL_IO="150G"
 RESERVE_GIB=20
 
 TEST_BYTES=$((150 * 1024 * 1024 * 1024))
